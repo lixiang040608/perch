@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: #eff4f5;
+  background: #0b0e14;
+  --panel: #151c25;
+  --line: #35404d;
+  --muted: #a7b5c4;
+  --accent: #70edbf;
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, p { margin: 0 }
+a { color: var(--accent); text-underline-offset: .2em }
+button, input, select { font: inherit; color: inherit }
+button, select { padding: .48rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer }
+button:hover, select:hover { border-color: var(--accent) }
+button:disabled { opacity: .6; cursor: wait }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+header { border-bottom: 1px solid var(--line) }
+.bar, main { width: min(1120px, 92%); margin: auto }
+.bar, nav, .brand, .tools, .search, .scale, .switch { display: flex; align-items: center; gap: 1rem }
+.bar { min-height: 76px; gap: 3rem }
+.brand { text-decoration: none; color: inherit; font-size: 1.65rem; font-weight: 750; letter-spacing: -.06em; gap: .5rem }
+.brand i { width: .85em; height: .85em; background: #14f195; clip-path: polygon(0 74%, 50% 4%, 94% 4%, 62% 46%, 94% 46%, 72% 74%); }
+nav { flex: 1; gap: 1.5rem }
+nav a { text-decoration: none; color: var(--muted) }
+nav a[aria-current] { color: #fff; text-decoration: underline var(--accent) 2px; text-underline-offset: .55em }
+nav span { color: var(--muted); font-size: .8rem }
+main { padding: clamp(2rem, 6vw, 5rem) 0 5rem; outline: none }
+h1 { font-size: clamp(2.25rem, 6vw, 4.65rem); line-height: 1.08; letter-spacing: -.055em; overflow-wrap: anywhere }
+h1:not(:first-child), h2, section { margin-top: 1.4rem }
+.lead, .address, figcaption, small, dt, label, th, .scale { color: var(--muted) }
+.lead { font-size: 1.1rem; margin: .85rem 0 2rem }
+form { max-width: 44rem; margin-bottom: 3rem }
+.search { margin: .4rem 0; gap: .45rem }
+input { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .68rem .85rem; min-width: 0; flex: 1 }
+.search button { color: #0b221b; background: var(--accent); border: none; padding: .73rem 1rem; font-weight: 650 }
+.tools, .scale { justify-content: space-between; flex-wrap: wrap }
+.tools { margin: 1.5rem 0 1rem }
+.tools h2 { margin: 0 }
+.tools select { margin-left: .3rem }
+.switch { gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: 8px }
+.switch button { color: var(--muted); background: transparent; border: 0 }
+button[aria-pressed="true"] { color: var(--accent); background: #1c332e }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap }
+th, td { text-align: right; padding: .8rem; border-bottom: 1px solid var(--line) }
+th { font-size: .84rem; font-weight: 550; background: var(--panel) }
+th:first-child, td:first-child { text-align: left }
+.token { display: grid; text-decoration: none; color: inherit; overflow-wrap: anywhere }
+.token:hover strong { color: var(--accent) }
+.address { overflow-wrap: anywhere; margin-top: .5rem }
+.price { font-size: 2.1rem; font-variant-numeric: tabular-nums }
+dl { display: flex; gap: 1.5rem 3rem; flex-wrap: wrap; padding: 1.3rem 0; border-block: 1px solid var(--line) }
+dd { margin: .35rem 0 0; font-size: 1.25rem }
+figure, [role="alert"], p[role="status"] { background: var(--panel); border-radius: 8px; padding: 1.15rem; margin: 1rem 0 }
+figure svg { display: block; width: 100%; margin: 1rem 0; border-bottom: 1px solid var(--line) }
+figure line { stroke: var(--accent); stroke-width: 2 }
+figure circle { fill: var(--accent) }
+figcaption { font-size: .85rem; margin-top: 1rem }
+.prices { padding: 0; list-style: none }
+.quote { display: grid; text-align: right; font-variant-numeric: tabular-nums }
+.prices li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0 }
+dialog { color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; width: min(26rem, 92vw); padding: 1.75rem }
+dialog::backdrop { background: #05080cc9 }
+dialog h2 { margin: 0 }
+dialog p { margin: .8rem 0 }
+dialog button { margin: .4rem .45rem 0 0 }
+.skip { position: absolute; transform: translateY(-150%); background: var(--panel) }
+.skip:focus { transform: none }
+@media (max-width: 620px) {
+  .bar { flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding: .8rem 0 }
+  nav { order: 1; flex: 1 0 100%; padding-bottom: .3rem }
+  .tools { align-items: flex-start; gap: .7rem }
+  .scale { font-size: .8rem }
+  th, td { padding: .65rem }
+}
