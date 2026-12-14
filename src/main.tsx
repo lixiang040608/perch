@@ -47,6 +47,7 @@ function App() {
         isAddress(mint) ? <Detail key={mint} {...actions} mint={mint}/> :
         <><h1>Page not found</h1><a href="#/">Back to discovery</a></>}
     </main>
+    <footer><small>Market data by <a href="https://www.coingecko.com" target="_blank" rel="noreferrer">CoinGecko</a> · Prices may lag · Not financial advice</small></footer>
   </>
 }
 

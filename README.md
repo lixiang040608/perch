@@ -31,5 +31,19 @@ Set the API key as a Cloudflare Worker secret before deploying:
 npx wrangler secret put COINGECKO_PRO_API_KEY
 ```
 
+## How CoinGecko API is used
+CoinGecko's onchain API is the core data source: trending pools and newly
+created pools on Solana, token lookup by mint address, and 24h/7d USD price
+history for the detail view. All calls go through a same-origin `/api/*`
+proxy in the Cloudflare Worker, so the API key stays server-side as a Worker
+secret and never ships to the browser. Market data shown in the app is
+attributed to CoinGecko in the UI footer and on the token detail page.
+
+## How Solana is used
+Perch is built around Solana's long tail: discovery is over Solana DEX pools
+and tokens identified by mint address, deep links are per-mint
+(`#/token/<mint>`), and users can connect a Solana wallet via the Wallet
+Standard (read-only — nothing is signed or uploaded) to scope their watchlist.
+
 ## Notes
 Prices come from on-chain pool data and may lag. Not financial advice.
