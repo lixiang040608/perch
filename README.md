@@ -12,6 +12,20 @@ Live: https://long-tail-app.lixiang040608.workers.dev
 - **Watchlist** — saved in this browser only, no account required.
 - **Wallet** — Solana Wallet Standard connect/disconnect. Read-only: nothing is signed, nothing is uploaded.
 
+## Screenshots
+
+### Discover
+
+![Trending Solana pools with prices, liquidity and 24-hour volume](screenshots/perch-discover.png)
+
+### Token detail
+
+![Concentric pool metrics and its 24-hour USD price chart](screenshots/perch-detail.png)
+
+### Watchlist
+
+![Guest watchlist with three saved Solana tokens and their prices](screenshots/perch-watchlist.png)
+
 ## Stack
 - **Frontend**: React 19 + TypeScript + Vite
 - **Backend**: Cloudflare Worker (Workers Static Assets) serving the app and a same-origin `/api/*` proxy to CoinGecko. The API key is stored as a Worker secret and never reaches the browser.
